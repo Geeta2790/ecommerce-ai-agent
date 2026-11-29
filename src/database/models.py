@@ -1,7 +1,6 @@
-
 from sqlalchemy import Column, String, Integer, Date, ForeignKey
 
-from database import Base
+from src.database.connection import Base
 
 
 class Order(Base):

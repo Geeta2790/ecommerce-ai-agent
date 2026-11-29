@@ -1,10 +1,6 @@
+from src.database.connection import SessionLocal
+from src.database.models import Order, Product, Delivery
 
-from database import SessionLocal
-
-from models import Order, Product, Delivery
-
-
-# Tool 1: Order status
 
 def get_order_status(order_id: str):
 
@@ -22,8 +18,6 @@ def get_order_status(order_id: str):
             "status": order.status
         }
 
-
-# Tool 2: Product availability
 
 def check_product_stock(product_name: str):
 
@@ -43,8 +37,6 @@ def check_product_stock(product_name: str):
         }
 
 
-# Tool 3: Delivery date
-
 def get_delivery_date(order_id: str):
 
     order_id = order_id.strip().upper()
@@ -60,14 +52,3 @@ def get_delivery_date(order_id: str):
             "order_id": delivery.order_id,
             "delivery_date": delivery.delivery_date.isoformat()
         }
-
-
-# Test tools independently
-
-if __name__ == "__main__":
-
-    print(get_order_status("ORD101"))
-
-    print(check_product_stock("iphone"))
-
-    print(get_delivery_date("ORD103"))
